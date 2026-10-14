@@ -1,365 +1,137 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Finance Tracker</title>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Finance Tracker</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css"/>
 </head>
 <body>
-   <div class="header">
-    <h1>Good Morning, Hama!</h1>
+  <header class="header">
+    <h1 id="greeting">Hello!</h1>
     <div class="header-controls">
-        <div class="dropdown">
-            Daily <i class="fas fa-chevron-down"></i>    
-        </div>
-        <div class="date-picker">
-                <i class="fas fa-calendar"></i>
-                17 Jan 2026
-            </div>
-
-            <div class="export-btn">
-                <i class="fas fa-download"></i> 
-                Export
-            </div>
+      <label class="sr-only" for="periodSelect">Period</label>
+      <select id="periodSelect" class="control">
+        <option value="month">This month</option>
+        <option value="year">This year</option>
+        <option value="all">All time</option>
+      </select>
+      <button type="button" id="exportBtn" class="export-btn"><i class="fas fa-download" aria-hidden="true"></i>Export CSV</button>
     </div>
-   </div> 
-   <div class="main-content">
-    <div class="dashboard-grid">
-        
-        <div class="card">
-            <div class="card-header">
-             <h3 class="card-tile">Monthly Income</h3>
-             <button class="card-menu"><i class="fas fa-ellipsis-h"></i></button>
-            </div>
-         <div class="amount income-amount">$132.67,00</div>
-         <div class="change">
-            <i class="fas fa-arrow-up"></i>
-            2.5% vs Last month
-         </div>
-        </div>
+  </header>
 
-        <div class="card">
-            <div class="card-header">
-             <h3 class="card-tile">Monthly Expenses</h3>
-             <button class="card-menu"><i class="fas fa-ellipsis-h"></i></button>
-            </div>
-         <div class="amount expense-amount">$79.60,00</div>
-         <div class="change">
-            <i class="fas fa-arrow-up"></i>
-            2.5% vs Last month
-         </div>
-        </div>
-
-         
-        <div class="card my-card">
-            <div class="card-header">
-             <h3 class="card-tile">My Card</h3>
-             <button class="card-menu" style="color: white"><i class="fas fa-ellipsis-h"></i></button>
-            </div>
-         <div style="font-size: 0.75rem; opacity: 0.8; margin-bottom: 1rem;"> Link to your primay wallet</div>
-
-         <div class="card-chip"></div>
-         <div class="card-number">4353 2700 2486 0367</div>
-         <div class="card-holder">Hama</div>
-            
-         <div class="card-logo">
-           <div class="card-logo-circle logo-red"></div>
-           <div class="card-logo-circle logo-orange"></div>
-         </div>
-
-         <div class="spending-section">
-            <div style="margin-bottom: 0.5rem; font-size: 0.875rem; opacity: 0.9">Spending Limit</div>
-         <div class="spending-limit">$300.00,00</div>
-         <div class="spending-used">used from $600.550,00</div>
-         <div class="progress-bar">
-           <div class="progress-fill"></div>
-         </div>
-         
-         </div>
-        </div>
-    </div>
-     
-  <div class="chart-section">
-    <div class="card">
-     <div class="card-header">
-        <h3 class="card-title">Overview</h3>
-    
-     <div style="display:flex; gap: 1rem;">
-      <div class="dropdown"> Yearly<i class="fas fa-chevron-down"></i></div>
-        <button class="filter-btn">
-        <i class="fas fa-filter"></i>
-         Filter
-        </button>
-       </div>
+  <main class="main-content">
+    <section class="dashboard-grid" aria-label="Summary">
+      <div class="card">
+        <h2 class="card-title">Income</h2>
+        <div id="incomeTotal" class="amount income-amount">$0.00</div>
+        <div id="incomeChange" class="change"></div>
       </div>
-
-      <div class="chart-container">
-         <div class="chart-bar" style="height: 120px;"></div>
-         <div class="chart-bar" style="height: 80px;"></div>
-         <div class="chart-bar active" style="height: 200px;">
-            <div style="position: absolute; top: -30px; left: 50%; transform: translateX(-50%); background: white; padding: 0.25rem 0.5rem; border-radius: 4px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1); font-size: 0.75rem">
-                 <div style="font-weight: 600;"> April 2026</div>
-                 <div style="color: #10b981;">Income: $100</div>
-                 <div style="color: #ea580c;">Expense: $95</div>
+      <div class="card">
+        <h2 class="card-title">Expenses</h2>
+        <div id="expenseTotal" class="amount expense-amount">$0.00</div>
+        <div id="expenseChange" class="change"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Current Balance</h2>
+        <div id="balanceAmount" class="amount">$0.00</div>
+        <div class="change muted">All-time income minus expenses</div>
+      </div>
+      <div class="card my-card">
+        <h2 class="card-title">My card</h2>
+        <div class="card-chip"></div>
+        <div class="card-number">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull; 0367</div>
+          <div class="card-holder">Hama</div>
+          <div class="card-logo"><div class="card-logo-circle logo-red"></div><div class="card-logo-circle logo-orange"></div></div>
+          <div class="spending-section">
+            <div class="spending-label">Monthly spending limit</div>
+            <div id="spendingLimit" class="spending-limit">$0.00</div>
+            <div id="spendingUsed" class="spending-used"></div>
+            <div class="progress-bar" role="progressbar" aria-label="Spending limit used" aria-valuemin="0" aria-valuemax="100" aria-valuenaow="0" id="progressBar">
+                <div class="progress-fill" id="progressFill"></div>
             </div>
-
-            <div class="chart-bar-income" style="height: 120px;"></div>
-            <div class="chart-bar-expense" style="height: 90px;"></div>
-        </div>
-
-        <div class="chart-bar" style="height: 150px;"></div>
-        <div class="chart-bar" style="height: 90px;"></div>
-        <div class="chart-bar" style="height: 110px;"></div>
-        <div class="chart-bar" style="height: 130px;"></div>
-        <div class="chart-bar" style="height: 100px;"></div>
-        <div class="chart-bar" style="height: 80px;"></div>
-        <div class="chart-bar" style="height: 140px;"></div>
-        <div class="chart-bar" style="height: 95px;"></div>
+            <button type="button" id="editLimitBtn" class="link-btn">Change limit</button>
+          </div>
       </div>
+    </section>
 
-      <div class="chart-labels">
-        <span>Feb</span>
-        <span>Mar</span>
-        <span>Apr</span>
-        <span>May</span>
-        <span>Jun</span>
-        <span>Jul</span>
-        <span>Aug</span>
-        <span>Sep</span>
-        <span>Oct</span>
-        <span>Nov</span>
-        <span>Dec</span>
-      </div>
-    </div>
-
-    <div class="card">
+    <section  class="chart-section">
+      <div class="card">
         <div class="card-header">
-            <h3 class="card-title">All Expenses</h3>
-            <button class="card-menu"><i class="fas fa-ellipsis-h"></i></button>
+          <h2 class="card-title">Overview</h2>
+          <select id="chartType" class="control" aria-label="Chart type">
+            <option value="bar">Income vs expense</option>
+            <option value="line">Monthly trend (net)</option>
+          </select>
         </div>
+        <div class="chart-container"><canvas id="mainChart" aria-label="Income and expense chart" role="img"></canvas></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">Expenses by category</h2>
+        <div class="chart-container small"><canvas id="categoryChart" aria-label="Expense categories chart" role="img"></canvas></div>
+         <ul id="categoryList" class="expense-categories"></ul>
+      </div>
+    </section>
 
-        <div style="font-size:0.75rem; color: #6b7280; margin-bottom: 1rem;">Spending breakdown by category</div>
-
-        <div class="expenses-breakdown">
-            <div class="total-expenses">255.60,00</div>
-            
-            <div class="period-tabs">
-                <span class="period-tab">Daily</span>
-                <span class="period-tab">Weekly</span>
-                <span class="period-tab active">Monthly</span>
-            </div>
-
-            <div class="period-amounts">
-                <span>Daily</span>
-                <span>Weekly</span>
-                <span>Monthly</span>
-            </div>
-
-            <div class="period-values">
-                <span>180.25,00</span>
-                <span>215.35,00</span>
-                <span>245.14,00</span>
-            </div>
-
-            <div class="color-bar"></div>
-
-            <div class="expense-categories">
-                <ul class="expense-categories">
-                    <li class="expense-category">
-                     <div class="category-info">
-                        <div class="category-dot dot-food"></div>
-                         <span> Food & Health</span>
-                     </div>
-                          <span>$120.50,00</span>
-                    </li>
-
-                    <li class="expense-category">
-                     <div class="category-info">
-                        <div class="category-dot dot-entertainment"></div>
-                         <span> Entertainments</span>
-                     </div>
-                          <span>$12</span>
-                    </li>
-
-                    <li class="expense-category">
-                    <div class="category-info">
-                       <div class="category-dot dot-shopping"></div>
-                         <span> Shopping</span>
-                    </div>
-                          <span>$45</span>
-                    </li>
-
-                    <li class="expense-category">
-                     <div class="category-info">
-                        <div class="category-dot dot-investments"></div>
-                            <span> Investments</span>
-                     </div>
-                          <span>$200</span>
-                    </li>
-                </ul>
-               
-            </div>
-        </div>
-    </div>
-  </div>
-
-  <div class="card transactions-section">
-    <div class="card-header">
-        <h3 class="card-title">Recent Transactions</h3>
+    <section class="card transactions-section">
+      <div class="card-header wrap">
+        <h2 class="card-title">Transactions</h2>
         <div class="filters">
-            <button class="filter-btn">
-                <i class="fas fa-sort"></i>
-                Sort
-            </button>
-            <button class="filter-btn">
-                <i class="fas fa-filter"></i>
-                Filter
-            </button>
+          <input id="searchInput" class="control" type="search" placeholder="Search transactions..." aria-label="Search transactions" />
+              <select id="filterType" class="control" aria-label="Filter by type">
+                <option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option>
+              </select>
+              <select id="filterCategory" class="control" aria-label="Filter by category"><option value="all">All categories</option></select>
+              <select id="sortType" class="control" aria-label="Sort">
+                <option value="newest">Newest</option><option value="oldest">Oldest</option>
+                <option value="highest">Highest amount</option><option value="lowest">Lowest amount</option>
+              </select>
         </div>
-    </div>
+      </div>
+      <div class="table-wrap">
+        <table class="transactions-table">
+          <thead><tr><th>Date</th> <th>Description</th> <th>Category</th><th>Amount</th><th><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="txBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
 
-    <table class="transactions-table">
-        <thead>
-            <tr>
-                <th>Date <i class="fas fa-sort"></i></th>
-                <th>Category <i class="fas fa-sort"></i></th>
-                <th>Amount <i class="fas fa-sort"></i></th>
-                <th>Status</th>
-                <th>Action</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            <tr>
-                <td>Jan 15, 2026</td>
-                <td>Subscription</td>
-                <td>$75.00</td>
-                <td><span class="status-success">Success</span></td>
-                <td><buttom class="action-btn"><i class="fas fa-ellipsis-h"></i></buttom></td>
-            </tr>
-
-             <tr>
-                <td>Jan 11, 2026</td>
-                <td>Subscription</td>
-                <td>$75.00</td>
-                <td><span class="status-success">Success</span></td>
-                <td><buttom class="action-btn"><i class="fas fa-ellipsis-h"></i></buttom></td>
-            </tr>
-
-             <tr>
-                <td>Jan 9, 2026</td>
-                <td>Subscription</td>
-                <td>$75.00</td>
-                <td><span class="status-success">Success</span></td>
-                <td><buttom class="action-btn"><i class="fas fa-ellipsis-h"></i></buttom></td>
-            </tr>
-        </tbody>
-    </table>
+  <div class="add-buttons">
+    <button type="button" class="fab fab-income" data-add="income" aria-label="Add expense"><i class="fas fa-plus" aria-hidden="true"></i></button>
+    <button type="button" class="fab fab-expense" data-add="expense" aria-label="Add expense"><i class="fas fa-minus" aria-hidden="true"></i></button>
   </div>
 
- </div>
-
- <!-- Income and Expense button -->
- <div class="add-buttons">
-    <button class="fab fab-income" onclick="openIncomeModal()" title="Add Income">
-        <i class=" fas fa-plus"></i>
-    </button>
-    <button class="fab fab-expense" onclick="openExpenseModal()" title="Add Expense">
-        <i class=" fas fa-minus"></i>
-    </button>
- </div>
-
- <!-- Income Modal -->
- <div id="incomeModal" class="modal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2 class="modal-title">Add Income</h2>
-            <button class="close-btn" onclick="closeModal('incomeModal')">&times;</button>
+  <dialog id="txDialog" ariay-labelledby="dialogTitle">
+    <form id="txForm" novalidate>
+      <div class="modal-header">
+        <h2 id="dialogTitle" class="modal-title">Add income</h2>
+        <button type="button" class="close-btn" data-close aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group"><label class="form-label" for="fAmount">Amount
+        </label>
+              <input class="form-input" id="fAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
         </div>
-        <div class="modal-body">
-            <form id="income-form" autoComplete="off">
-                <div class="form-group">
-                    <label class="form-label">Amount</label>
-                    <input type="number" class="form-input" id="incomeAmount" placeholder="Enter Amount" required>
-                </div>
+        <div class="form-group"><label class="form-label" for="fCategory">Category</label>
+            <select class="form-select" id="fCategory" required></select></div>
+            <div class="form-group"><label class="form-label" for="fDescription">Description</label>
+              <input class="form-input" id="fDescription" type="text" maxlength="60" placeholder="e.g. Groceries" required /></div>
+              <div class="form-group"><label class="form-label" for="fDate">Date</label>
+                  <input class="form-input" id="fDate" required /></div>
+                  <p id="formError" class="form-error" role="alert"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Add income</button>
+      </div>
+    </form>
+  </dialog>
 
-                <div class="form-group">
-                    <label class="form-label">Category</label>
-                    <select class="form-select" id="incomeCategory" required>
-                        <option value=""> Select Category</option>
-                        <option value="salary">Salary</option>
-                        <option value="freelance">Freelance</option>
-                        <option value="business">Business</option>
-                        <option value="investment">Investment</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-                <div class="form-group">
-                    <label class="form-label">Description</label>
-                    <input type="text" class="form-input" id="incomeDescription" placeholder="Enter Description" required>
-                </div>
-
-                
-                <div class="form-group">
-                    <label class="form-label">Date</label>
-                    <input type="date" class="form-input" id="incomeDate" placeholder="Enter Date" required>
-                </div>
-            </form>
-        </div>
-        <div class="modal-footer">
-            <button class="btn btn-secondary" onclick="closeModal('incomeModal')">Cancel</button>
-            <button class="btn btn-primary" onclick="addIncome()">Add Income</button>
-        </div>
-    </div>
-  </div>
-
-  <div id="expenseModal" class="modal">
-    <div class="modal-content">
-        <div class="modal-header">
-            <h2 class="modal-title">Add Expense</h2>
-            <button class="close-btn" onclick="closeModal('expenseModal')">&times;</button>
-        </div>
-        <div class="modal-body">
-            <form id="expense-form" autoComplete="off">
-                <div class="form-group">
-                    <label class="form-label">Amount</label>
-                    <input type="number" class="form-input" id="expenseAmount" placeholder="Enter Amount" required>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Category</label>
-                    <select class="form-select" id="expenseCategory" required>
-                        <option value="">Select Category</option>
-                        <option value="food">Food</option>
-                        <option value="entertainment">Entertainment</option>
-                        <option value="shopping">Shopping</option>
-                        <option value="transport">Transport</option>
-                        <option value="utilities">Utilities</option>
-                        <option value="other">Other</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label">Description</label>
-                    <input type="text" class="form-input" id="expenseDescription" placeholder="Enter Description" required>
-                </div>
-
-                
-                <div class="form-group">
-                    <label class="form-label">Date</label>
-                    <input type="date" class="form-input" id="expenseDate" placeholder="Enter Date" required>
-                </div>
-            </form>
-        </div>
-        <div class="modal-footer">
-            <button class="btn btn-secondary" onclick="closeModal('expenseModal')">Cancel</button>
-            <button class="btn btn-primary" onclick="addExpense()">Add Expense</button>
-        </div>
-    </div>
-  </div>
-    <script src="script.js"></script>
- </body>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="script.js" defer></script>
+</body>
 </html>
