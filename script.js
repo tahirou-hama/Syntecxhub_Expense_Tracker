@@ -37,14 +37,25 @@ const el = {
 const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const formatCurrency = (v) => currency.format(v);
 const capitalize = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-const today = () => new Date().toISOString().slice(0, 10);
+function localDateString(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+const today = () => localDateString();
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const formatDate = (iso) => new Date(iso + "T00:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 const sum = (list) => list.reduce((a, t) => a + t.amount, 0);
 const byType = (list, type) => list.filter((t) => t.type === type);
 const monthKey = (offset = 0) => {
-  const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + offset);
-  return d.toISOString().slice(0, 7);
+  const d = new Date();
+  d.setDate(1);
+  d.setMonth(d.getMonth() + offset);
+
+  return localDateString(d).slice(0, 7);
 };
 const inMonth = (list, key) => list.filter((t) => t.date.startsWith(key));
 
@@ -59,30 +70,139 @@ function inPeriod(list) {
 function saveData() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* storage unavailable */ }
 }
+function isValidDateString(date) {
+  if (
+    typeof date !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(date)
+  ) {
+    return false;
+  }
+
+  const [year, month, day] = date.split("-").map(Number);
+
+  const parsedDate = new Date(0);
+  parsedDate.setFullYear(year, month - 1, day);
+
+  return (
+    parsedDate.getFullYear() === year &&
+    parsedDate.getMonth() === month - 1 &&
+    parsedDate.getDate() === day
+  );
+}
+
+function normalizeTransaction(transaction) {
+  if (!transaction || typeof transaction !== "object") {
+    return null;
+  }
+
+  const { id, type, amount, category, description, date } = transaction;
+
+  const validType = ["income", "expense"].includes(type);
+
+  const validCategory =
+    validType &&
+    CATEGORIES[type].includes(category);
+
+  const validAmount =
+    typeof amount === "number" &&
+    Number.isFinite(amount) &&
+    amount > 0;
+
+  const validDescription =
+    typeof description === "string" &&
+    description.trim().length > 0;
+
+  const validId =
+    Number.isSafeInteger(id) &&
+    id > 0;
+
+  const validDate = isValidDateString(date);
+
+  if (
+    !validId ||
+    !validType ||
+    !validCategory ||
+    !validAmount ||
+    !validDescription ||
+    !validDate
+  ) {
+    return null;
+  }
+
+  return {
+    id,
+    type,
+    amount,
+    category,
+    description: description.trim(),
+    date,
+  };
+}
+
 function loadData() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (saved) {
-      state.transactions = Array.isArray(saved.transactions) ? saved.transactions : [];
-      state.spendingLimit = saved.spendingLimit > 0 ? saved.spendingLimit : state.spendingLimit;
-      state.period = saved.period || "month";
+
+    if (saved && typeof saved === "object" && !Array.isArray(saved)) {
+      state.transactions = Array.isArray(saved.transactions)
+        ? saved.transactions
+            .map(normalizeTransaction)
+            .filter(Boolean)
+        : [];
+
+      state.spendingLimit =
+        Number.isFinite(saved.spendingLimit) &&
+        saved.spendingLimit > 0
+          ? saved.spendingLimit
+          : 600.55;
+
+      state.period = ["month", "year", "all"].includes(saved.period)
+        ? saved.period
+        : "month";
+
       return;
     }
-  } catch { /* fall through to sample data */ }
+  } catch {
+    // Fall through to sample data.
+  }
+
   seedSampleData();
 }
+
 function seedSampleData() {
-  const d = (offset, day) => { const x = new Date(); x.setDate(1); x.setMonth(x.getMonth() + offset); x.setDate(day); return x.toISOString().slice(0, 10); };
+  const d = (offset, day) => {
+    const x = new Date();
+    x.setDate(1);
+    x.setMonth(x.getMonth() + offset);
+    x.setDate(day);
+
+    return localDateString(x);
+  };
+
   const rows = [
-    ["income", 2400, "salary", "Monthly salary", 0, 1], ["expense", 120.5, "food", "Groceries", 0, 3],
-    ["expense", 45, "shopping", "Shoes", 0, 5], ["expense", 12, "entertainment", "Cinema", 0, 6],
-    ["income", 300, "freelance", "Logo project", 0, 8], ["expense", 80, "utilities", "Electricity", 0, 9],
-    ["income", 2400, "salary", "Monthly salary", -1, 1], ["expense", 310, "food", "Groceries", -1, 12],
-    ["expense", 200, "investments", "Index fund", -1, 15], ["income", 2300, "salary", "Monthly salary", -2, 1],
+    ["income", 2400, "salary", "Monthly salary", 0, 1],
+    ["expense", 120.5, "food", "Groceries", 0, 3],
+    ["expense", 45, "shopping", "Shoes", 0, 5],
+    ["expense", 12, "entertainment", "Cinema", 0, 6],
+    ["income", 300, "freelance", "Logo project", 0, 8],
+    ["expense", 80, "utilities", "Electricity", 0, 9],
+    ["income", 2400, "salary", "Monthly salary", -1, 1],
+    ["expense", 310, "food", "Groceries", -1, 12],
+    ["expense", 200, "investments", "Index fund", -1, 15],
+    ["income", 2300, "salary", "Monthly salary", -2, 1],
     ["expense", 150, "transport", "Car service", -2, 10],
   ];
-  state.transactions = rows.map(([type, amount, category, description, m, day], i) =>
-    ({ id: Date.now() + i, type, amount, category, description, date: d(m, day) }));
+
+  state.transactions = rows.map(
+    ([type, amount, category, description, m, day], i) => ({
+      id: Date.now() + i,
+      type,
+      amount,
+      category,
+      description,
+      date: d(m, day),
+    })
+  );
 }
 
 /* ---------- Rendering ---------- */
@@ -245,39 +365,96 @@ function clearErrors() {
 
 function validate() {
   clearErrors();
+
+  const amount = Number(el.amount.value);
+  const category = el.category.value;
+  const description = el.description.value.trim();
+  const date = el.date.value;
+
   const checks = [
-    [el.amount, !(parseFloat(el.amount.value) > 0), "Enter an amount greater than 0."],
-    [el.category, !el.category.value, "Choose a category."],
-    [el.description, !el.description.value.trim(), "Add a short description."],
-    [el.date, !el.date.value, "Pick a date."],
+    [
+      el.amount,
+      !el.amount.value.trim() ||
+        !el.amount.validity.valid ||
+        !Number.isFinite(amount) ||
+        Math.round(amount * 100) / 100 <= 0,
+      "Enter a valid amount greater than 0.",
+    ],
+    [
+      el.category,
+      !CATEGORIES[dialogType]?.includes(category),
+      "Choose a valid category.",
+    ],
+    [
+      el.description,
+      !description,
+      "Add a short description.",
+    ],
+    [
+      el.date,
+      !isValidDateString(date),
+      "Choose a valid date.",
+    ],
   ];
+
   const bad = checks.find(([, failed]) => failed);
+
   if (!bad) return true;
+
   bad[0].setAttribute("aria-invalid", "true");
   el.error.textContent = bad[2];
   bad[0].focus();
+
   return false;
 }
 
+
 function saveTransaction(event) {
   event.preventDefault();
+
   if (!validate()) return;
+
   const data = {
     type: dialogType,
-    amount: Math.round(parseFloat(el.amount.value) * 100) / 100,
+    amount: Math.round(Number(el.amount.value) * 100) / 100,
     category: el.category.value,
     description: el.description.value.trim(),
     date: el.date.value,
   };
-  if (editingId) {
-    const i = state.transactions.findIndex((t) => t.id === editingId);
-    if (i >= 0) state.transactions[i] = { id: editingId, ...data };
+
+  if (editingId !== null) {
+    const i = state.transactions.findIndex(
+      (t) => t.id === editingId
+    );
+
+    if (i < 0) {
+      showToast("Transaction could not be found.");
+      return;
+    }
+
+    state.transactions[i] = {
+      id: editingId,
+      ...data,
+    };
+
     showToast("Transaction updated");
   } else {
-    state.transactions.push({ id: Date.now(), ...data });
+    let newId = Date.now();
+
+    while (state.transactions.some((t) => t.id === newId)) {
+      newId++;
+    }
+
+    state.transactions.push({
+      id: newId,
+      ...data,
+    });
+
     showToast(`${capitalize(dialogType)} added`);
   }
+
   editingId = null;
+
   saveData();
   render();
   el.dialog.close();

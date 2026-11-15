@@ -6,7 +6,7 @@
   --green: #10b981;
   --orange: #ea580c;
   --red: #ef4444;
-  --blue: #3b82f6
+  --blue: #3b82f6;
 }
 
 *{
@@ -109,7 +109,7 @@ body{
   gap: 1rem
 }
 
-.card-header .wrap {
+.card-header.wrap {
   flex-wrap: wrap
 }
 
@@ -292,7 +292,7 @@ body{
   border-radius: 50%
 }
 
-table-wrap {
+.table-wrap {
   overflow-x: auto
 }
 
@@ -378,7 +378,7 @@ table-wrap {
   background: var(--red)
 }
 
-dailog::backdrop {
+dialog::backdrop {
   background: rgba(0, 0, 0, .5)
 }
 
@@ -426,8 +426,9 @@ dailog::backdrop {
   background: #fff
 }
 
-.form-input [aria-invalid= true], .form-select [aria-invalid= true] {
-  border-color: var(--red)
+.form-input[aria-invalid="true"],
+.form-select[aria-invalid="true"] {
+  border-color: var(--red);
 }
 
 .form-error {
@@ -505,7 +506,7 @@ dailog::backdrop {
 }
 
 @media(max-width: 1200px) {
-  .bashboard-grid{
+  .dashboard-grid{
     grid-template-columns: 1fr 1fr
   }.chart-section {
     grid-template-columns: 1fr
