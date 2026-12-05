@@ -1,0 +1,52 @@
+@import url('https://fonts.googleapis.com/css2.?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: hsl(254, 25%, 10%);
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --primary: #7845ed;
+  --primary-dark: #6333d4;
+  --purple-light: #f2edff;
+  --text-primary: #171721;
+  --text-secondary: #777482;
+  --border: #e5e3eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%
+}
+
+::selection {
+  background: #ded0ff;
+  color:#3d208a;
+}
