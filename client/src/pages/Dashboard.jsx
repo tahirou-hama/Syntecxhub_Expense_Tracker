@@ -198,14 +198,16 @@ const formatTransactionDate = (date) => {
                         <span>Dashboard</span>
                     </NavLink>
 
-                    <div
-                        className="sidebar-link"
-                        aria-disabled="true"
-                        title="Transaction management is coming next"
+                    <NavLink
+                        to="/transactions"
+                        className={({ isActive }) =>
+                        `sidebar-link ${isActive ? 'active' : ''}`
+                        }
+                            onClick={closeSidebar}
                     >
                         <ArrowLeftRight size={19} />
                         <span>Transactions</span>
-                    </div>
+                    </NavLink>
 
                     <div
                         className="sidebar-link"
