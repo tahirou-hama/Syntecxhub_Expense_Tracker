@@ -1,4 +1,3 @@
-
 require('dotenv').config();
 
 const express = require('express');
@@ -9,6 +8,7 @@ const cookieParser = require('cookie-parser');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const transactionRoutes = require('./routes/transactionRoutes');
+const savingsRoutes = require('./routes/savingsRoutes');
 
 const app = express();
 
@@ -30,6 +30,7 @@ app.use(cookieParser());
 // API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/transactions', transactionRoutes);
+app.use('/api/savings', savingsRoutes);
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {
