@@ -24,7 +24,7 @@ function AuthIllustration() {
 
         <div>
           <p>Track Your Income & Expenses</p>
-          <h2>₣430,000</h2>
+          <h2>$430,000</h2>
         </div>
       </div>
 
