@@ -363,3 +363,220 @@
         flex-direction: column;
     }
 }
+
+
+/* =================================
+   Transaction actions
+================================= */
+
+.transaction-item-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+.transaction-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.transaction-item-actions button {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-color, #e4e1eb);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.transaction-edit-button {
+    color: var(--primary);
+}
+
+.transaction-edit-button:hover {
+    border-color: var(--primary);
+    background: rgba(120, 69, 237, 0.08);
+}
+
+.transaction-delete-button {
+    color: var(--danger, #dc3545);
+}
+
+.transaction-delete-button:hover {
+    border-color: var(--danger, #dc3545);
+    background: rgba(220, 53, 69, 0.08);
+}
+
+.transaction-item-actions button:focus-visible {
+    outline: 3px solid rgba(120, 69, 237, 0.2);
+    outline-offset: 2px;
+}
+
+.transaction-item-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* =================================
+   Delete confirmation dialog
+================================= */
+
+.transaction-delete-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 15, 25, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.transaction-delete-dialog {
+    width: 100%;
+    max-width: 420px;
+    padding: 26px;
+    border: 1px solid var(--border-color, #e9e7ef);
+    border-radius: 14px;
+    background: var(--card-background, #ffffff);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+    animation: transaction-dialog-appear 0.2s ease;
+}
+
+.transaction-delete-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    border-radius: 12px;
+    background: rgba(220, 53, 69, 0.1);
+    color: var(--danger, #dc3545);
+}
+
+.transaction-delete-dialog h2 {
+    margin: 0 0 10px;
+    color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.transaction-delete-dialog p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.transaction-delete-dialog p strong {
+    color: var(--text-primary);
+}
+
+.transaction-delete-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.transaction-confirm-delete-button {
+    min-height: 40px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--danger, #dc3545);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.transaction-confirm-delete-button:hover:not(:disabled) {
+    background: #b92535;
+}
+
+.transaction-confirm-delete-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.transaction-delete-actions button:focus-visible {
+    outline: 3px solid rgba(120, 69, 237, 0.2);
+    outline-offset: 2px;
+}
+
+@keyframes transaction-dialog-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   Responsive transaction actions
+================================= */
+
+@media (max-width: 600px) {
+    .transaction-item-right {
+        gap: 10px;
+    }
+
+    .transaction-item-actions {
+        gap: 5px;
+    }
+
+    .transaction-item-actions button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .transaction-delete-dialog {
+        padding: 21px;
+    }
+}
+
+@media (max-width: 380px) {
+    .transaction-item-right {
+        align-items: flex-end;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .transaction-delete-actions {
+        flex-direction: column-reverse;
+    }
+
+    .transaction-delete-actions button {
+        width: 100%;
+    }
+}
+
+.transaction-delete-error {
+    margin: 16px 0;
+    padding: 12px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 0.875rem;
+    line-height: 1.5;
+}

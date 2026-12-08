@@ -15,9 +15,28 @@ const createTransaction = async (transactionData) => {
     return response.data;
 };
 
+const updateTransaction = async (transactionId, transactionData) => {
+    const response = await api.put(
+        `/transactions/${transactionId}`,
+        transactionData
+    );
+
+    return response.data;
+};
+
+const deleteTransaction = async (transactionId) => {
+    const response = await api.delete(
+        `/transactions/${transactionId}`
+    );
+
+    return response.data;
+};
+
 const transactionService = {
     getTransactions,
     createTransaction,
+    updateTransaction,
+    deleteTransaction,
 };
 
 export default transactionService;

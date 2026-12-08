@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import transactionService from '../../services/transactionService';
@@ -14,17 +13,56 @@ function getTodayDate() {
     return `${year}-${month}-${day}`;
 }
 
-function TransactionForm({ onClose, onSuccess }) {
-    const [formData, setFormData] = useState({
-        type: 'expense',
-        title: '',
-        amount: '',
-        category: '',
-        currency: 'USD',
-        date: getTodayDate(),
-        paymentMethod: 'cash',
-        notes: '',
-    });
+function formatDateForInput(dateValue) {
+    if (!dateValue) {
+        return getTodayDate();
+    }
+
+    const date = new Date(dateValue);
+
+    if (Number.isNaN(date.getTime())) {
+        return getTodayDate();
+    }
+
+    return [
+        date.getUTCFullYear(),
+        String(date.getUTCMonth() + 1).padStart(2, '0'),
+        String(date.getUTCDate()).padStart(2, '0'),
+    ].join('-');
+}
+
+function getInitialFormData(transaction) {
+    if (!transaction) {
+        return {
+            type: 'expense',
+            title: '',
+            amount: '',
+            category: '',
+            currency: 'USD',
+            date: getTodayDate(),
+            paymentMethod: 'cash',
+            notes: '',
+        };
+    }
+
+    return {
+        type: transaction.type || 'expense',
+        title: transaction.title || '',
+        amount: String(transaction.amount ?? ''),
+        category: transaction.category || '',
+        currency: transaction.currency || 'USD',
+        date: formatDateForInput(transaction.date),
+        paymentMethod: transaction.paymentMethod || 'cash',
+        notes: transaction.notes || '',
+    };
+}
+
+function TransactionForm({ onClose, onSuccess, transaction = null }) {
+    const isEditing = Boolean(transaction);
+
+    const [formData, setFormData] = useState(
+        () => getInitialFormData(transaction)
+    );
 
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
@@ -51,28 +89,43 @@ function TransactionForm({ onClose, onSuccess }) {
             return;
         }
 
-        if (!/^\d+(?:\.\d{1,2})?$/.test(normalizedAmount) ||
-            Number(normalizedAmount) <= 0) {
-            setError('Enter a valid amount greater than zero with up to two decimal places.');
+        if (
+            !/^\d+(?:\.\d{1,2})?$/.test(normalizedAmount) ||
+            Number(normalizedAmount) <= 0
+        ) {
+            setError(
+                'Enter a valid amount greater than zero with up to two decimal places.'
+            );
             return;
         }
 
         try {
             setSubmitting(true);
 
-            await transactionService.createTransaction({
+            const transactionData = {
                 ...formData,
                 title,
                 amount: normalizedAmount,
                 category,
                 notes: formData.notes.trim(),
-            });
+            };
+
+            if (isEditing) {
+                await transactionService.updateTransaction(
+                    transaction._id,
+                    transactionData
+                );
+            } else {
+                await transactionService.createTransaction(
+                    transactionData
+                );
+            }
 
             await onSuccess();
         } catch (requestError) {
             setError(
                 requestError.response?.data?.message ||
-                'Unable to save your transaction. Please try again.'
+                `Unable to ${isEditing ? 'update' : 'save'} your transaction. Please try again.`
             );
         } finally {
             setSubmitting(false);
@@ -100,9 +153,13 @@ function TransactionForm({ onClose, onSuccess }) {
                 <div className="transaction-modal-header">
                     <div>
                         <h2 id="transaction-form-title">
-                            Add Transaction
+                            {isEditing ? 'Edit Transaction' : 'Add Transaction'}
                         </h2>
-                        <p>Record your income or expenses.</p>
+                        <p>
+                            {isEditing
+                                ? 'Update your transaction details.'
+                                : 'Record your income or expenses.'}
+                        </p>
                     </div>
 
                     <button
@@ -260,7 +317,9 @@ function TransactionForm({ onClose, onSuccess }) {
                             className="transaction-submit-button"
                             disabled={submitting}
                         >
-                            {submitting ? 'Saving...' : 'Save transaction'}
+                            {submitting
+                                ? (isEditing ? 'Updating...' : 'Saving...')
+                                : (isEditing ? 'Update transaction' : 'Save transaction')}
                         </button>
                     </div>
                 </form>
