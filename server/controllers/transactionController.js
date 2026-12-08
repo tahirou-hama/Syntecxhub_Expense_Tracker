@@ -56,6 +56,10 @@ const parseDate = (value) => {
     return Number.isNaN(parsedDate.getTime()) ? null : parsedDate;
 };
 
+// Escape special regex characters before using user input in a search.
+const escapeRegex = (value) => {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+};
 
 // Convert Decimal128 to a string before sending it to React.
 const formatTransaction = (transaction) => {
@@ -149,13 +153,14 @@ const createTransaction = async (req, res) => {
 
 // GET /api/transactions
 // Retrieve only the authenticated user's transactions.
-// Optional filters: type, category, startDate, endDate, page, limit.
+// Optional filters: search, type, category, startDate, endDate, page, limit.
 
 const getTransactions = async (req, res) => {
     try {
         const {
             type,
             category,
+            search,
             startDate,
             endDate,
             page = '1',
@@ -165,6 +170,31 @@ const getTransactions = async (req, res) => {
         const filter = {
             user: req.user._id,
         };
+        // Search transaction titles, ignoring letter case.
+        if (search !== undefined) {
+        if (typeof search !== 'string') {
+            return res.status(400).json({
+            success: false,
+            message: 'Search must be a valid text value.',
+        });
+    }
+
+    const normalizedSearch = search.trim();
+
+    if (normalizedSearch.length > 100) {
+        return res.status(400).json({
+            success: false,
+            message: 'Search cannot exceed 100 characters.',
+        });
+    }
+
+    if (normalizedSearch) {
+        filter.title = {
+            $regex: escapeRegex(normalizedSearch),
+            $options: 'i',
+        };
+    }
+}
 
         if (type) {
             if (!['income', 'expense'].includes(type)) {
