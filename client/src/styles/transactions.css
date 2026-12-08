@@ -1,6 +1,6 @@
 
 /* =================================
-   Transactions page
+   Transactions page introduction
 ================================= */
 
 .transactions-page-intro {
@@ -26,7 +26,9 @@
     line-height: 1.6;
 }
 
-/* Add transaction button */
+/* =================================
+   Add transaction button
+================================= */
 
 .add-transaction-button {
     min-height: 42px;
@@ -55,7 +57,238 @@
     outline-offset: 2px;
 }
 
-/* Retry button */
+/* =================================
+   Search and filter panel
+================================= */
+
+.transactions-filter-panel {
+    margin-bottom: 25px;
+    padding: 20px;
+    border: 1px solid var(--border-color, #e9e7ef);
+    border-radius: 12px;
+    background: var(--card-background, #ffffff);
+}
+
+.transactions-filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.transactions-filter-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text-primary);
+}
+
+.transactions-filter-heading h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.transactions-filter-heading > div svg {
+    color: var(--primary);
+}
+
+.transactions-filter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.transaction-search-field,
+.transaction-filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.transaction-search-field label,
+.transaction-filter-field label {
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.transaction-search-input {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    border: 1px solid var(--border-color, #e4e1eb);
+    border-radius: 8px;
+    background: var(--input-background, #ffffff);
+    color: var(--text-secondary);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-search-input:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(120, 69, 237, 0.10);
+}
+
+.transaction-search-input svg {
+    flex-shrink: 0;
+}
+
+.transaction-search-input input {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 12px;
+}
+
+.transaction-search-input input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.75;
+}
+
+.transactions-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.transaction-filter-field input,
+.transaction-filter-field select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 10px;
+    border: 1px solid var(--border-color, #e4e1eb);
+    border-radius: 8px;
+    outline: none;
+    background: var(--input-background, #ffffff);
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.transaction-filter-field input:focus,
+.transaction-filter-field select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(120, 69, 237, 0.10);
+}
+
+.transactions-filter-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.apply-filters-button {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.apply-filters-button:hover:not(:disabled) {
+    background: var(--primary-dark, #6333d4);
+}
+
+.apply-filters-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.clear-filters-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border: 1px solid var(--border-color, #e4e1eb);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.clear-filters-button:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* =================================
+   Pagination
+================================= */
+
+.transactions-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color, #e9e7ef);
+}
+
+.transactions-pagination > p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.transactions-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.transactions-pagination-controls button {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 11px;
+    border: 1px solid var(--border-color, #e4e1eb);
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.transactions-pagination-controls button:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: rgba(120, 69, 237, 0.06);
+}
+
+.transactions-pagination-controls button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+/* =================================
+   Retry button
+================================= */
 
 .transactions-retry-button {
     margin-top: 10px;
@@ -74,7 +307,15 @@
     color: white;
 }
 
-/* Responsive layout */
+/* =================================
+   Responsive layout
+================================= */
+
+@media (max-width: 900px) {
+    .transactions-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
 
 @media (max-width: 600px) {
     .transactions-page-intro {
@@ -84,5 +325,41 @@
 
     .transactions-page-intro .add-transaction-button {
         width: 100%;
+    }
+
+    .transactions-filter-panel {
+        padding: 15px;
+    }
+
+    .transactions-filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .transactions-filter-actions {
+        justify-content: stretch;
+    }
+
+    .apply-filters-button {
+        width: 100%;
+    }
+
+    .transactions-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .transactions-pagination-controls {
+        width: 100%;
+    }
+
+    .transactions-pagination-controls button {
+        flex: 1;
+    }
+}
+
+@media (max-width: 380px) {
+    .transactions-filter-heading {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
