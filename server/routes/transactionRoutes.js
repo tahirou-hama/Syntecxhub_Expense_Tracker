@@ -1,3 +1,4 @@
+
 const express = require('express');
 
 const {
@@ -12,6 +13,8 @@ const { protect } = require('../middleware/authMiddleware');
 const router = express.Router();
 
 // All transaction routes require authentication.
+router.use(protect);
+
 router.route('/')
     .post(createTransaction)
     .get(getTransactions);
