@@ -1,4 +1,4 @@
-const User = require('../models/User');
+﻿const User = require('../models/User');
 const jwt = require('jsonwebtoken');
 
 // Cookie configuration
@@ -7,6 +7,7 @@ const cookieOptions = {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    path: '/',
     maxAge: 7 * 24 * 60 * 60 *1000, // 7days
 };
 
@@ -155,15 +156,12 @@ const loginUser = async (req, res) => {
 // @route POST /api/auth/logout
 // @access Public
 const logoutUser = (req, res) => {
-    res.clearCookie('token', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-        path: '/',
-    });
+    const { maxAge, ...clearCookieOptions } = cookieOptions;
+
+    res.clearCookie('token', clearCookieOptions);
 
     return res.status(200).json({
-        success:true,
+        success: true,
         message: 'Logged out successfully.',
     });
 };
@@ -189,3 +187,4 @@ module.exports = {
     logoutUser,
     getCurrentUser,
 };
+
