@@ -27,10 +27,28 @@ const getExpensesByCategory = async (params = {}) => {
     return response.data;
 };
 
+// Compare the current month/year with the previous month/year.
+const getPeriodComparisons = async (period) => {
+    const response = await api.get('/reports/comparisons', {
+        params: { period },
+    });
+
+    return response.data;
+};
+
+// Retrieve spending insights and recommendations.
+const getSpendingInsights = async () => {
+    const response = await api.get('/reports/insights');
+
+    return response.data;
+};
+
 const reportService = {
     getReportSummary,
     getMonthlyTrends,
     getExpensesByCategory,
+    getPeriodComparisons,
+    getSpendingInsights,
 };
 
 export default reportService;

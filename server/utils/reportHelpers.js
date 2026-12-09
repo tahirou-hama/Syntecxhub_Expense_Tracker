@@ -94,8 +94,66 @@ const formatAmount = (value) => {
   return isNegative ? `-${formattedAmount}` : formattedAmount;
 };
 
+// Calculate current and previous calendar-period date ranges.
+const getPeriodDateRanges = (period, referenceDate = new Date()) => {
+  const year = referenceDate.getUTCFullYear();
+  const month = referenceDate.getUTCMonth();
+
+  let currentStart;
+  let currentEnd;
+  let previousStart;
+  let previousEnd;
+
+  if (period === "monthly") {
+    // Current calendar month.
+    currentStart = new Date(Date.UTC(year, month, 1));
+    currentEnd = new Date(Date.UTC(year, month + 1, 1));
+
+    // Previous calendar month.
+    previousStart = new Date(Date.UTC(year, month - 1, 1));
+    previousEnd = currentStart;
+  } else if (period === "yearly") {
+    // Current calendar year.
+    currentStart = new Date(Date.UTC(year, 0, 1));
+    currentEnd = new Date(Date.UTC(year + 1, 0, 1));
+
+    // Previous calendar year.
+    previousStart = new Date(Date.UTC(year - 1, 0, 1));
+    previousEnd = currentStart;
+  } else {
+    throw new Error("Period must be monthly or yearly.");
+  }
+
+  return {
+    current: {
+      $gte: currentStart,
+      $lt: currentEnd,
+    },
+    previous: {
+      $gte: previousStart,
+      $lt: previousEnd,
+    },
+  };
+};
+
+// Calculate percentage change without dividing by zero.
+const calculatePercentageChange = (current, previous) => {
+  const currentAmount = Number(formatAmount(current));
+  const previousAmount = Number(formatAmount(previous));
+
+  if (previousAmount === 0) {
+    return null;
+  }
+
+  return Number(
+    (((currentAmount - previousAmount) / previousAmount) * 100).toFixed(2),
+  );
+};
+
 module.exports = {
   parseDate,
   parseDateRange,
   formatAmount,
+  getPeriodDateRanges,
+  calculatePercentageChange,
 };
