@@ -147,11 +147,10 @@ function Savings() {
     setShowGoalForm(true);
   }
 
-  
-    function handleViewGoal(goal) {
-      setSelectedGoal(goal);
-      setActionError("");
-    }
+  function handleViewGoal(goal) {
+    setSelectedGoal(goal);
+    setActionError("");
+  }
 
   async function handleGoalFormSuccess() {
     setShowGoalForm(false);
@@ -247,7 +246,7 @@ function Savings() {
               `sidebar-link ${isActive ? "active" : ""}`
             }
             onClick={closeSidebar}
-            >
+          >
             <Target size={19} />
             <span>Budgets</span>
           </NavLink>
@@ -263,14 +262,16 @@ function Savings() {
             <span>Savings</span>
           </NavLink>
 
-          <div
-            className="sidebar-link"
-            aria-disabled="true"
-            title="Reports will be available in a later milestone"
+          <NavLink
+            to="/reports"
+            className={({ isActive }) =>
+              `sidebar-link ${isActive ? "active" : ""}`
+            }
+            onClick={closeSidebar}
           >
             <BarChart3 size={19} />
             <span>Reports</span>
-          </div>
+          </NavLink>
         </nav>
 
         <div className="sidebar-bottom">
@@ -415,164 +416,164 @@ function Savings() {
 
           {/* Savings goals */}
           {!selectedGoal && (
-          <section className="savings-goals-section">
-            <div className="savings-section-header">
-              <div>
-                <h2>Your goals</h2>
-                <p>Monitor how close you are to reaching each target.</p>
+            <section className="savings-goals-section">
+              <div className="savings-section-header">
+                <div>
+                  <h2>Your goals</h2>
+                  <p>Monitor how close you are to reaching each target.</p>
+                </div>
+
+                <button
+                  type="button"
+                  className="savings-create-button"
+                  onClick={handleCreateGoal}
+                >
+                  <Plus size={17} />
+                  <span>Create goal</span>
+                </button>
               </div>
 
-              <button
-                type="button"
-                className="savings-create-button"
-                onClick={handleCreateGoal}
-              >
-                <Plus size={17} />
-                <span>Create goal</span>
-              </button>
-            </div>
+              {goalsLoading ? (
+                <div className="savings-loading-state">
+                  Loading your savings goals...
+                </div>
+              ) : goalsError ? (
+                <div className="savings-empty-state">
+                  <p>Your savings goals could not be displayed.</p>
+                </div>
+              ) : goals.length === 0 ? (
+                <div className="savings-empty-state">
+                  <span className="savings-empty-icon">
+                    <PiggyBank size={25} />
+                  </span>
 
-            {goalsLoading ? (
-              <div className="savings-loading-state">
-                Loading your savings goals...
-              </div>
-            ) : goalsError ? (
-              <div className="savings-empty-state">
-                <p>Your savings goals could not be displayed.</p>
-              </div>
-            ) : goals.length === 0 ? (
-              <div className="savings-empty-state">
-                <span className="savings-empty-icon">
-                  <PiggyBank size={25} />
-                </span>
+                  <h3>No savings goals yet</h3>
 
-                <h3>No savings goals yet</h3>
+                  <p>
+                    Create your first savings goal to start tracking your
+                    progress towards something important.
+                  </p>
+                </div>
+              ) : (
+                <div className="savings-goals-grid">
+                  {goals.map((goal) => {
+                    const progress = Math.min(
+                      100,
+                      Math.max(0, Number(goal.progressPercentage) || 0),
+                    );
 
-                <p>
-                  Create your first savings goal to start tracking your progress
-                  towards something important.
-                </p>
-              </div>
-            ) : (
-              <div className="savings-goals-grid">
-                {goals.map((goal) => {
-                  const progress = Math.min(
-                    100,
-                    Math.max(0, Number(goal.progressPercentage) || 0),
-                  );
+                    const isCompleted = progress >= 100;
 
-                  const isCompleted = progress >= 100;
-
-                  return (
-                    <article className="savings-goal-card" key={goal._id}>
-                      <div className="savings-goal-card-header">
-                        <span className="savings-goal-icon">
-                          <CircleDollarSign size={21} />
-                        </span>
-
-                        <span
-                          className={`savings-goal-status ${
-                            isCompleted ? "completed" : ""
-                          }`}
-                        >
-                          {isCompleted ? "Completed" : "In progress"}
-                        </span>
-                      </div>
-
-                      <h3>{goal.name}</h3>
-
-                      {goal.description && (
-                        <p className="savings-goal-description">
-                          {goal.description}
-                        </p>
-                      )}
-
-                      <div className="savings-goal-amounts">
-                        <div>
-                          <span>Saved</span>
-                          <strong>{formatCurrency(goal.totalSaved)}</strong>
-                        </div>
-
-                        <div className="savings-goal-target">
-                          <span>Target</span>
-                          <strong>{formatCurrency(goal.targetAmount)}</strong>
-                        </div>
-                      </div>
-
-                      <div
-                        className="savings-progress-track"
-                        role="progressbar"
-                        aria-label={`${goal.name} progress`}
-                        aria-valuenow={progress}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                      >
-                        <div
-                          className="savings-progress-fill"
-                          style={{
-                            width: `${progress}%`,
-                          }}
-                        />
-                      </div>
-
-                      <div className="savings-progress-details">
-                        <strong>{progress.toFixed(2)}%</strong>
-
-                        <span>
-                          {formatCurrency(goal.remainingAmount)} remaining
-                        </span>
-                      </div>
-
-                      <div className="savings-goal-footer">
-                        <div className="savings-goal-footer-info">
-                          <span>
-                            {goal.contributionCount || 0}{" "}
-                            {goal.contributionCount === 1
-                              ? "contribution"
-                              : "contributions"}
+                    return (
+                      <article className="savings-goal-card" key={goal._id}>
+                        <div className="savings-goal-card-header">
+                          <span className="savings-goal-icon">
+                            <CircleDollarSign size={21} />
                           </span>
 
-                          {goal.targetDate && (
-                            <span>Target: {formatDate(goal.targetDate)}</span>
-                          )}
+                          <span
+                            className={`savings-goal-status ${
+                              isCompleted ? "completed" : ""
+                            }`}
+                          >
+                            {isCompleted ? "Completed" : "In progress"}
+                          </span>
                         </div>
 
-                        <button
-                          type="button"
-                          className="savings-view-contributions-button"
-                          onClick={() => handleViewGoal(goal)}
+                        <h3>{goal.name}</h3>
+
+                        {goal.description && (
+                          <p className="savings-goal-description">
+                            {goal.description}
+                          </p>
+                        )}
+
+                        <div className="savings-goal-amounts">
+                          <div>
+                            <span>Saved</span>
+                            <strong>{formatCurrency(goal.totalSaved)}</strong>
+                          </div>
+
+                          <div className="savings-goal-target">
+                            <span>Target</span>
+                            <strong>{formatCurrency(goal.targetAmount)}</strong>
+                          </div>
+                        </div>
+
+                        <div
+                          className="savings-progress-track"
+                          role="progressbar"
+                          aria-label={`${goal.name} progress`}
+                          aria-valuenow={progress}
+                          aria-valuemin={0}
+                          aria-valuemax={100}
                         >
-                          View contributions
-                        </button>
-
-                        <div className="savings-goal-actions">
-                          <button
-                            type="button"
-                            onClick={() => handleEditGoal(goal)}
-                            aria-label={`Edit ${goal.name}`}
-                            title="Edit goal"
-                          >
-                            <Pencil size={15} />
-                          </button>
-
-                          <button
-                            type="button"
-                            className="savings-delete-button"
-                            onClick={() => handleDeleteGoal(goal)}
-                            disabled={deletingGoalId === goal._id}
-                            aria-label={`Delete ${goal.name}`}
-                            title="Delete goal"
-                          >
-                            <Trash2 size={15} />
-                          </button>
+                          <div
+                            className="savings-progress-fill"
+                            style={{
+                              width: `${progress}%`,
+                            }}
+                          />
                         </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
-          </section>
+
+                        <div className="savings-progress-details">
+                          <strong>{progress.toFixed(2)}%</strong>
+
+                          <span>
+                            {formatCurrency(goal.remainingAmount)} remaining
+                          </span>
+                        </div>
+
+                        <div className="savings-goal-footer">
+                          <div className="savings-goal-footer-info">
+                            <span>
+                              {goal.contributionCount || 0}{" "}
+                              {goal.contributionCount === 1
+                                ? "contribution"
+                                : "contributions"}
+                            </span>
+
+                            {goal.targetDate && (
+                              <span>Target: {formatDate(goal.targetDate)}</span>
+                            )}
+                          </div>
+
+                          <button
+                            type="button"
+                            className="savings-view-contributions-button"
+                            onClick={() => handleViewGoal(goal)}
+                          >
+                            View contributions
+                          </button>
+
+                          <div className="savings-goal-actions">
+                            <button
+                              type="button"
+                              onClick={() => handleEditGoal(goal)}
+                              aria-label={`Edit ${goal.name}`}
+                              title="Edit goal"
+                            >
+                              <Pencil size={15} />
+                            </button>
+
+                            <button
+                              type="button"
+                              className="savings-delete-button"
+                              onClick={() => handleDeleteGoal(goal)}
+                              disabled={deletingGoalId === goal._id}
+                              aria-label={`Delete ${goal.name}`}
+                              title="Delete goal"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
           )}
 
           {selectedGoal && (

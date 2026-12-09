@@ -332,30 +332,32 @@ function Transactions() {
               `sidebar-link ${isActive ? "active" : ""}`
             }
             onClick={closeSidebar}
-            >
+          >
             <Target size={19} />
             <span>Budgets</span>
           </NavLink>
 
           <NavLink
-                to="/savings"
-                className={({ isActive }) =>
-                `sidebar-link ${isActive ? 'active' : ''}`
-                }
-                    onClick={closeSidebar}
-                >
-                    <PiggyBank size={19} />
-                    <span>Savings</span>
-            </NavLink>
+            to="/savings"
+            className={({ isActive }) =>
+              `sidebar-link ${isActive ? "active" : ""}`
+            }
+            onClick={closeSidebar}
+          >
+            <PiggyBank size={19} />
+            <span>Savings</span>
+          </NavLink>
 
-          <div
-            className="sidebar-link"
-            aria-disabled="true"
-            title="Reports will be available in a later milestone"
+          <NavLink
+            to="/reports"
+            className={({ isActive }) =>
+              `sidebar-link ${isActive ? "active" : ""}`
+            }
+            onClick={closeSidebar}
           >
             <BarChart3 size={19} />
             <span>Reports</span>
-          </div>
+          </NavLink>
         </nav>
 
         <div className="sidebar-bottom">
