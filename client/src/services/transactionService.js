@@ -9,6 +9,15 @@ const getTransactions = async (params = {}) => {
     return response.data;
 };
 
+const exportTransactions = async (params = {}) => {
+    const response = await api.get('/transactions/export', {
+        params,
+        responseType: 'blob',
+    });
+
+    return response;
+};
+
 const createTransaction = async (transactionData) => {
     const response = await api.post('/transactions', transactionData);
 
@@ -34,6 +43,7 @@ const deleteTransaction = async (transactionId) => {
 
 const transactionService = {
     getTransactions,
+    exportTransactions,
     createTransaction,
     updateTransaction,
     deleteTransaction,

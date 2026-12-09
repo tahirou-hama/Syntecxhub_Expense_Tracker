@@ -20,6 +20,7 @@ import {
   Pencil,
   Trash2,
   Target,
+  Download,
 } from "lucide-react";
 
 import { useAuth } from "../hooks/useAuth";
@@ -52,6 +53,8 @@ function Transactions() {
   const [deleting, setDeleting] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
   const [deleteError, setDeleteError] = useState("");
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState("");
   // Values currently being edited in the filter form.
   const [filters, setFilters] = useState(INITIAL_FILTERS);
 
@@ -194,6 +197,73 @@ function Transactions() {
     setAppliedFilters(INITIAL_FILTERS);
     setPage(1);
     setTransactionsError("");
+  }
+
+  async function handleExportTransactions() {
+    try {
+      setExporting(true);
+      setExportError("");
+
+      const params = {};
+
+      if (appliedFilters.search) {
+        params.search = appliedFilters.search;
+      }
+
+      if (appliedFilters.type) {
+        params.type = appliedFilters.type;
+      }
+
+      if (appliedFilters.category) {
+        params.category = appliedFilters.category;
+      }
+
+      if (appliedFilters.startDate) {
+        params.startDate = appliedFilters.startDate;
+      }
+
+      if (appliedFilters.endDate) {
+        params.endDate = appliedFilters.endDate;
+      }
+
+      const response = await transactionService.exportTransactions(params);
+
+      const blob = new Blob([response.data], {
+        type: "text/csv;charset=utf-8;",
+      });
+
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = `transactions-${new Date()
+        .toISOString()
+        .slice(0, 10)}.csv`;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      let message = "Unable to export transactions. Please try again.";
+      const responseData = error.response?.data;
+
+      if (responseData instanceof Blob) {
+        try {
+          const errorData = JSON.parse(await responseData.text());
+          message = errorData.message || message;
+        } catch {
+          // Keep the generic error message if the response is not valid JSON.
+        }
+      } else if (responseData?.message) {
+        message = responseData.message;
+      }
+
+      setExportError(message);
+    } finally {
+      setExporting(false);
+    }
   }
 
   function handleTransactionSuccess() {
@@ -421,14 +491,26 @@ function Transactions() {
               <p>Keep track of your income and expenses in one place.</p>
             </div>
 
-            <button
-              type="button"
-              className="add-transaction-button"
-              onClick={() => setShowTransactionForm(true)}
-            >
-              <Plus size={17} />
-              <span>Add Transaction</span>
-            </button>
+            <div className="transactions-intro-actions">
+              <button
+                type="button"
+                className="export-transactions-button"
+                onClick={handleExportTransactions}
+                disabled={exporting}
+              >
+                <Download size={17} />
+                <span>{exporting ? "Exporting..." : "Export CSV"}</span>
+              </button>
+
+              <button
+                type="button"
+                className="add-transaction-button"
+                onClick={() => setShowTransactionForm(true)}
+              >
+                <Plus size={17} />
+                <span>Add Transaction</span>
+              </button>
+            </div>
           </section>
 
           {/* Search and filters */}
@@ -558,6 +640,12 @@ function Transactions() {
               >
                 Try again
               </button>
+            </div>
+          )}
+
+          {exportError && (
+            <div className="error-message" role="alert">
+              {exportError}
             </div>
           )}
 
