@@ -5,6 +5,7 @@ import {
   Wallet,
   LayoutDashboard,
   ArrowLeftRight,
+  PiggyBank,
   BarChart3,
   Settings,
   LogOut,
@@ -323,6 +324,17 @@ function Transactions() {
             <ArrowLeftRight size={19} />
             <span>Transactions</span>
           </NavLink>
+
+          <NavLink
+                to="/savings"
+                className={({ isActive }) =>
+                `sidebar-link ${isActive ? 'active' : ''}`
+                }
+                    onClick={closeSidebar}
+                >
+                    <PiggyBank size={19} />
+                    <span>Savings</span>
+            </NavLink>
 
           <div
             className="sidebar-link"
