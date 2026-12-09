@@ -242,6 +242,17 @@ function Savings() {
           </NavLink>
 
           <NavLink
+            to="/budgets"
+            className={({ isActive }) =>
+              `sidebar-link ${isActive ? "active" : ""}`
+            }
+            onClick={closeSidebar}
+            >
+            <Target size={19} />
+            <span>Budgets</span>
+          </NavLink>
+
+          <NavLink
             to="/savings"
             className={({ isActive }) =>
               `sidebar-link ${isActive ? "active" : ""}`

@@ -6,6 +6,7 @@ import Signup from './pages/Signup';
 import Dashboard from './pages/Dashboard';
 import Transactions from './pages/Transactions';
 import Savings from './pages/Savings';
+import Budgets from './pages/Budgets';
 
 import './styles/auth.css';
 
@@ -23,6 +24,7 @@ function App() {
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/transactions" element={<Transactions />} />
                 <Route path="/savings" element={<Savings />} />
+                <Route path="/budgets" element={<Budgets />} />
 
                 <Route
                     path="*"
