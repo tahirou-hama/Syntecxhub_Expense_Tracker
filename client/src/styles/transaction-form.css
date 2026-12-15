@@ -1,0 +1,193 @@
+.transaction-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    background: rgba(20, 15, 35,.55);
+}
+
+.transaction-modal {
+    width: 100%;
+    max-width: 540px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    box-shadow: 0 20px 60px rgba(20, 15, 35, 0.2);
+}
+
+.transaction-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 23px 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.transaction-modal-header h2 {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.transaction-modal-header p {
+    margin: 7px 0 0;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.transaction-modal-close {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    background: var(--background);
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.transaction-modal-close:hover {
+    background: var(--purple-light);
+    color: var(--primary);
+}
+
+.transaction-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 23px 25px;
+}
+
+.transaction-form-field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.transaction-form-field label {
+    color: var(--text-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.transaction-form-field input,
+.transaction-form-field select,
+.transaction-form-field textarea {
+    width: 100%;
+    min-height:43px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: var(--surface);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.transaction-form-field textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.transaction-form-field input:focus,
+.transaction-form-field select:focus,
+.transaction-form-field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(120, 69, 237,0.1);
+}
+
+.transaction-form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.transaction-form-error {
+    padding: 12px;
+    border: 1px solid var(--danger);
+    border-radius: 8px;
+    background: var(--danger-light);
+    color: var(--danger);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.transaction-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 17px 25px 22px;
+    border-top: 1px solid var(--border);
+}
+
+.transaction-form-actions button {
+    min-height: 41px;
+    padding: 0 17px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s;
+}
+
+.transaction-cancel-button {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+}
+
+.transaction-cancel-button:hover {
+    background: var(--background);
+}
+
+.transaction-submit-button {
+    border: 1px solid var(--primary);
+    background: var(--primary);
+    color: white;
+}
+
+.transaction-submit-button:hover {
+    background: var(--primary-dark);
+}
+
+.transaction-form-actions button:disabled,
+.transaction-modal-close:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@media (max-width: 480px) {
+    .transaction-modal-overlay {
+        padding: 10px;
+    }
+
+    .transaction-modal {
+        max-height: calc(100vh - 20px);
+    }
+
+    .transaction-modal-header,
+    .transaction-form-body {
+        padding: 19px;
+    }
+
+    .transaction-form-actions {
+        padding: 15px 19px 19px;
+    }
+
+    .transaction-form-row {
+        flex-direction: column;
+    }
+}
+
